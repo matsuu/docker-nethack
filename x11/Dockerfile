@@ -1,6 +1,6 @@
-FROM alpine:3.23
+FROM alpine:3.25
 
-ARG NH_VER=5.0.0
+ARG NH_VER=5.0.1
 
 RUN \
   NH_V=$(echo ${NH_VER} | sed -e 's/\.//g') && \
@@ -9,13 +9,8 @@ RUN \
   curl -sL https://nethack.org/download/${NH_VER}/nethack-${NH_V}-src.tgz | tar zx && \
   ( \
     cd NetHack-${NH_VER} && \
-    sed -i -e 's@^PREFIX=.*@PREFIX=/usr@' sys/unix/hints/linux.${NH_V} && \
-    sed -i -e 's/SIG_RET_TYPE=__sighandler_t/SIG_RET_TYPE=sighandler_t/' sys/unix/hints/linux.${NH_V} && \
-    sed -i -e '/backtrace/d' src/report.c && \
     sh sys/unix/setup.sh sys/unix/hints/linux.${NH_V} && \
-    make fetch-lua && \
-    make WANT_WIN_ALL=1 all && \
-    make WANT_WIN_ALL=1 install \
+    make PREFIX=/usr WANT_SHARED_INSTALL=1 musl=1 WANT_WIN_ALL=1 all install \
   ) && \
   rm -rf NetHack-${NH_VER} && \
   apk del --purge .build
