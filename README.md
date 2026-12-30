@@ -1,7 +1,7 @@
 matsuu/nethack
 ==============
 
-Dockerfile for Nethack 5.0.0
+Dockerfile for Nethack 5.0.1
 
 ## Usage
 

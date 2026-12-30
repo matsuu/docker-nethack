@@ -1,7 +1,7 @@
 matsuu/nethack-x11
 ==================
 
-Dockerfile for Nethack 5.0.0 X11
+Dockerfile for Nethack 5.0.1 X11
 
 ## Usage
 
